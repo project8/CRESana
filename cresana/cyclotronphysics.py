@@ -10,7 +10,7 @@ Date: July 19, 2021
 __all__ = []
 
 import numpy as np
-from scipy.integrate import cumtrapz
+from scipy.integrate import cumulative_trapezoid
 
 from .physicsconstants import speed_of_light, E0_electron, epsilon0
 #from .electronsim import ElectronSim
@@ -97,7 +97,7 @@ def get_energy(E_kin_initial, t, B, pitch):
     power = get_non_relativistic_power(pitch, B)
     b = 2*E0_electron
     
-    e_loss = cumtrapz(power, x=t, initial=0.0)
+    e_loss = cumulative_trapezoid(power, x=t, initial=0.0)
     
     arg = b/E0_electron**2*e_loss
     
