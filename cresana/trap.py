@@ -17,7 +17,7 @@ warnings.simplefilter('default')
 
 from scipy.signal import sawtooth, square
 from scipy.optimize import root_scalar
-from scipy.integrate import cumtrapz, quad
+from scipy.integrate import cumulative_trapezoid, quad
 from scipy.interpolate import make_interp_spline
 import numpy as np
 import matplotlib.pyplot as plt
@@ -32,7 +32,7 @@ def magnetic_moment(E_kin, pitch, B0):
     return E_kin * np.sin(pitch)**2/B0
 
 def get_integrated_phase(w, t):
-    return cumtrapz(w, x=t, initial=0.0)
+    return cumulative_trapezoid(w, x=t, initial=0.0)
 
 class Trap(ABC):
 

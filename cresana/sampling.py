@@ -10,7 +10,7 @@ Date: August 11, 2021
 __all__ = []
 
 import numpy as np
-from scipy.integrate import cumtrapz
+from scipy.integrate import cumulative_trapezoid
 
 from .cyclotronphysics import AnalyticCyclotronField, get_radiated_power, get_omega_cyclotron
 from .retardedtime import TaylorRetardedSimCalculator, ForwardRetardedSimCalculator
@@ -123,7 +123,7 @@ class Simulation:
                                             self.antenna_array.positions)
             
     def get_cyclotron_phase_int(self, w, t):
-        return cumtrapz(w, x=t, initial=0.0)
+        return cumulative_trapezoid(w, x=t, initial=0.0)
         
     def get_cyclotron_phase(self, w, t):
         return w*t
