@@ -655,6 +655,7 @@ class ArbitraryTrap(Trap):
         #removes pairs of dist, z where dist is not monotonically increasing
         #this should solve a numeric issue
         ind = np.empty_like(dist, dtype=np.bool_)
+        ind[0] = True # the first point is always kept (np.empty_like leaves it uninitialized otherwise)
         val = dist[0]
         for i in range(1, len(dist)):
             if dist[i]>val:
